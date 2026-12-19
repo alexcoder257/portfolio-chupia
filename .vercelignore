@@ -1,0 +1,6 @@
+# Vercel builds from source; keep local build output and deps out of uploads.
+node_modules
+.next
+.playwright-mcp
+*.tsbuildinfo
+.env*
