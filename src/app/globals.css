@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the .dark class set on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Surface colors flip with the theme. */
+:root {
+  --paper: #f8f7f8;
+  --card: #ffffff;
+  --fg: #141414;
+  --mute: #8c8a8d;
+  --line: #e7e5e8;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0d0d0f;
+  --card: #18181b;
+  --fg: #f3f2f4;
+  --mute: #8e8c93;
+  --line: #2a292e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Font variables are set on <body> by next/font, so resolve them there. */
+  --font-sans: var(--font-satoshi), "Noto Sans JP", Arial, Tahoma, sans-serif;
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+}
+
+/* Brand colors stay the same in both themes. */
+@theme {
+  --color-lime: #b8ff26;
+  --color-lime-soft: #e3ff9e;
+  --color-ink: #141414;
+  --color-ink-soft: #2a2a2a;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-satoshi), "Noto Sans JP", Arial, Tahoma, sans-serif;
+  overflow-x: clip;
+}
+
+html:lang(vi) body {
+  font-family: var(--font-vietnam), var(--font-satoshi), Arial, sans-serif;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+/* Hide content that GSAP will reveal, but only once JS is running. */
+.js [data-reveal],
+.js [data-intro] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-intro] {
+    visibility: visible;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Theme switch: the new theme grows as a circle from the toggle button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
